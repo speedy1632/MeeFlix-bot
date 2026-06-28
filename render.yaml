@@ -1,0 +1,18 @@
+services:
+  - type: web
+    name: meeflix-bot
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn bot:app --host 0.0.0.0 --port $PORT
+    envVars:
+      - key: DISCORD_TOKEN
+        sync: false        # set in the Render dashboard (secret)
+      - key: DISCORD_CHANNEL_ID
+        sync: false
+      - key: SHARED_SECRET
+        sync: false
+      - key: GUILD_ID
+        sync: false
+      - key: DATABASE_URL
+        sync: false        # optional: paste a Render Postgres URL for durable storage
