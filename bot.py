@@ -222,9 +222,11 @@ async def lifespan(app: FastAPI):
 app = FastAPI(lifespan=lifespan)
 
 
-@app.get("/health")
+from fastapi import Response
+
+@app.api_route("/health", methods=["GET", "HEAD"])
 async def health():
-    return {"ok": True}
+    return Response(status_code=200)
 
 
 @app.post("/request")
